@@ -54,7 +54,7 @@
 
   // Reveal on scroll
   var revealEls = document.querySelectorAll(
-    ".strip__item, .no-cost__card, .about__media, .about__text, .mv__card, .card, .veterans__text, .veterans__media, .sponsor-panel, .schedule-card, .partner-card, .faq__item, .step, .form, .request__intro, .contact-card, .contact__map"
+    ".strip__item, .no-cost__card, .about__media, .about__text, .mv__card, .card, .veterans__text, .veterans__media, .sponsor-panel, .schedule-card, .partner-card, .faq__item, .step, .form, .request__intro, .contact-card, .contact__map, .goal-card, .funding-item, .funding-total, .impact-card, .gofundme-notice"
   );
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
@@ -66,6 +66,33 @@
       el.classList.add("reveal");
       el.style.transitionDelay = (i % 4) * 80 + "ms";
       io.observe(el);
+    });
+  }
+
+  // GoFundMe CTA buttons (uses data-gofundme-url when live; scrolls to notice while pending)
+  var gofundmeButtons = document.querySelectorAll(".js-gofundme-btn");
+  var gofundmeNotice = document.getElementById("gofundme-update");
+  if (gofundmeButtons.length) {
+    var liveGoFundMeUrl = (gofundmeButtons[0].getAttribute("data-gofundme-url") || "").trim();
+    if (liveGoFundMeUrl && gofundmeNotice) {
+      gofundmeNotice.hidden = true;
+    }
+    gofundmeButtons.forEach(function (btn) {
+      var btnUrl = (btn.getAttribute("data-gofundme-url") || "").trim();
+      if (btnUrl) {
+        btn.setAttribute("href", btnUrl);
+        btn.setAttribute("target", "_blank");
+        btn.setAttribute("rel", "noopener noreferrer");
+      } else {
+        btn.addEventListener("click", function (e) {
+          if (!gofundmeNotice) return;
+          e.preventDefault();
+          gofundmeNotice.hidden = false;
+          gofundmeNotice.classList.add("gofundme-notice--active");
+          gofundmeNotice.scrollIntoView({ behavior: "smooth", block: "center" });
+          gofundmeNotice.focus({ preventScroll: true });
+        });
+      }
     });
   }
 

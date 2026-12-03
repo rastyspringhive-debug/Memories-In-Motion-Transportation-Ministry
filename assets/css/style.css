@@ -109,7 +109,10 @@ p { margin: 0 0 1em; }
 
 /* ---------- Top bar ---------- */
 .topbar { background: var(--navy-700); color: #D6DCE7; font-size: .9rem; }
-.topbar__inner { display: flex; justify-content: space-between; gap: 1rem; padding: .55rem 0; flex-wrap: wrap; }
+.topbar__inner {
+  width: min(1450px, 95%); margin-inline: auto;
+  display: flex; justify-content: space-between; gap: 1rem; padding: .55rem 0; flex-wrap: wrap;
+}
 .topbar__list { display: flex; gap: 1.6rem; flex-wrap: wrap; }
 .topbar__list li { display: flex; align-items: center; gap: .45rem; }
 .topbar__list .fi { color: var(--gold); }
@@ -122,9 +125,9 @@ p { margin: 0 0 1em; }
 }
 .header.scrolled { box-shadow: var(--shadow-sm); }
 .header__inner {
-  width: min(1360px, 95%); margin-inline: auto;
+  width: min(1450px, 95%); margin-inline: auto;
   height: var(--header-h);
-  display: flex; align-items: center; justify-content: space-between; gap: 1.2rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1.4rem;
 }
 
 .brand { display: flex; align-items: center; gap: .85rem; flex-shrink: 0; }
@@ -579,20 +582,274 @@ p { margin: 0 0 1em; }
   .reveal { opacity: 1; transform: none; }
 }
 
+/* ---------- Support Our Mission (Fundraising Page) ---------- */
+.btn--gofundme {
+  padding: 1.08rem 2rem; font-size: 1.08rem;
+  box-shadow: 0 12px 28px rgba(201,151,63,.42);
+}
+.btn--gofundme:hover {
+  box-shadow: 0 16px 34px rgba(201,151,63,.52);
+}
+
+.mission-hero {
+  position: relative; color: var(--white); overflow: hidden; padding: 84px 0 118px;
+}
+.mission-hero__bg {
+  position: absolute; inset: 0; background-size: cover; background-position: center; opacity: .28;
+}
+.mission-hero__overlay {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 82% 24%, rgba(201,151,63,.22), transparent 48%),
+    linear-gradient(125deg, rgba(14,29,56,.96) 0%, rgba(20,40,75,.90) 56%, rgba(89,19,36,.86) 100%);
+}
+.mission-hero__grid {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: 1.15fr .85fr; gap: 3.5rem; align-items: center;
+}
+.mission-hero__title {
+  color: var(--white); font-size: clamp(2.4rem, 4.6vw, 3.6rem); line-height: 1.12; margin-bottom: 1.1rem;
+}
+.mission-hero__lead {
+  font-size: 1.18rem; color: #F4F6FA; font-weight: 500; line-height: 1.65; margin-bottom: 1rem;
+}
+.mission-hero__text {
+  font-size: 1.06rem; color: #DCE2EC; line-height: 1.7; margin-bottom: 1.9rem;
+}
+.mission-hero__actions {
+  display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem;
+}
+.mission-hero__media { position: relative; }
+.mission-hero__frame {
+  border-radius: var(--radius-lg); overflow: hidden;
+  border: 4px solid rgba(255,255,255,.22); box-shadow: var(--shadow-lg);
+}
+.mission-hero__frame img {
+  width: 100%; aspect-ratio: 4/3.3; object-fit: cover;
+}
+.mission-hero__badge {
+  position: absolute; left: -24px; bottom: -22px;
+  background: var(--white); color: var(--navy); border-radius: var(--radius);
+  padding: 1.15rem 1.45rem; border-left: 5px solid var(--gold); box-shadow: var(--shadow-lg);
+  display: flex; flex-direction: column; gap: .15rem; max-width: 290px;
+}
+.mission-hero__badge-label {
+  font-size: .76rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-600);
+}
+.mission-hero__badge-amount {
+  font-family: var(--font-head); font-size: 2.15rem; line-height: 1.05; color: var(--burgundy);
+}
+.mission-hero__badge-sub {
+  font-size: .9rem; color: var(--muted); font-weight: 600;
+}
+
+/* Funding Breakdown */
+.funding { background: var(--cream); }
+.funding__layout {
+  display: grid; grid-template-columns: .92fr 1.18fr; gap: 2.2rem; align-items: start;
+}
+.goal-card {
+  position: sticky; top: calc(var(--header-h) + 20px);
+  background: linear-gradient(160deg, var(--navy) 0%, var(--navy-700) 100%);
+  color: #DCE2EC; border-radius: var(--radius-lg); padding: 2.4rem;
+  border: 1px solid rgba(201,151,63,.42); box-shadow: var(--shadow-lg);
+}
+.goal-card__tag {
+  display: inline-flex; align-items: center; gap: .45rem;
+  padding: .35rem .9rem; border-radius: 999px;
+  background: rgba(201,151,63,.18); border: 1px solid rgba(201,151,63,.45);
+  color: #F4C978; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+}
+.goal-card__amount {
+  font-family: var(--font-head); font-size: clamp(2.8rem, 5vw, 3.8rem); font-weight: 700;
+  color: var(--white); line-height: 1.05; margin: .9rem 0 .6rem;
+}
+.goal-card__desc { color: #D4DCE8; font-size: 1rem; margin-bottom: 1.6rem; }
+
+.goal-allocation {
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+  border-radius: var(--radius); padding: 1.25rem; margin-bottom: 1.7rem;
+}
+.goal-allocation__header {
+  display: flex; justify-content: space-between; gap: .75rem; flex-wrap: wrap;
+  font-size: .88rem; margin-bottom: .75rem; color: #DCE2EC;
+}
+.goal-allocation__header strong { color: #F4C978; }
+.goal-allocation__bar {
+  display: flex; height: 14px; border-radius: 999px; overflow: hidden;
+  background: rgba(255,255,255,.12); gap: 2px; margin-bottom: 1rem;
+}
+.goal-allocation__bar .seg { display: block; height: 100%; }
+.seg--van { background: var(--gold); }
+.seg--ins { background: var(--sunrise); }
+.seg--tax { background: #7FA3D6; }
+.seg--sign { background: #D96B7D; }
+.seg--maint { background: #9FD4B5; }
+
+.goal-allocation__legend {
+  display: grid; grid-template-columns: 1fr 1fr; gap: .45rem .8rem; font-size: .84rem; color: #D4DCE8;
+}
+.goal-allocation__legend li { display: flex; align-items: center; gap: .45rem; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+.dot--van { background: var(--gold); }
+.dot--ins { background: var(--sunrise); }
+.dot--tax { background: #7FA3D6; }
+.dot--sign { background: #D96B7D; }
+
+.goal-card__note {
+  margin: .9rem 0 0; font-size: .9rem; color: #CBD5E4;
+  display: flex; align-items: flex-start; gap: .45rem; line-height: 1.45;
+}
+.goal-card__note .fi { color: var(--gold); margin-top: .2rem; flex: none; }
+
+.funding-list { display: grid; gap: 1rem; }
+.funding-item {
+  display: flex; gap: 1.2rem; align-items: flex-start;
+  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg);
+  padding: 1.45rem 1.6rem; box-shadow: var(--shadow-sm);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.funding-item:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: rgba(201,151,63,.55); }
+.funding-item--primary { border-left: 5px solid var(--gold); }
+.funding-item__body { flex: 1; min-width: 0; }
+.funding-item__head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  margin-bottom: .35rem;
+}
+.funding-item__head h3 { font-size: 1.22rem; margin: 0; }
+.funding-item__amount {
+  font-family: var(--font-head); font-size: 1.55rem; font-weight: 700; color: var(--burgundy); line-height: 1;
+}
+.funding-item p { margin: 0 0 .85rem; color: var(--muted); font-size: .96rem; line-height: 1.55; }
+.funding-item__meter {
+  height: 7px; border-radius: 999px; background: var(--navy-50); overflow: hidden;
+}
+.funding-item__meter span {
+  display: block; height: 100%; border-radius: 999px;
+  background: linear-gradient(90deg, var(--navy), var(--gold));
+}
+
+.funding-total {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  background: linear-gradient(135deg, var(--burgundy) 0%, var(--navy) 100%);
+  color: var(--white); border-radius: var(--radius-lg); padding: 1.5rem 1.8rem;
+  border: 2px solid var(--gold); box-shadow: var(--shadow);
+}
+.funding-total__label {
+  display: flex; align-items: center; gap: .7rem;
+  font-family: var(--font-head); font-size: 1.35rem; font-weight: 700;
+}
+.funding-total__label .fi { color: #F4C978; font-size: 1.5rem; }
+.funding-total__amount {
+  font-family: var(--font-head); font-size: 2.25rem; font-weight: 700; color: #F4C978; line-height: 1;
+}
+
+.gofundme-notice {
+  margin-top: 2.2rem;
+  background: var(--white); border: 1px solid var(--line); border-left: 5px solid var(--gold);
+  border-radius: var(--radius-lg); padding: 2rem 2.2rem; box-shadow: var(--shadow-sm);
+  display: grid; grid-template-columns: auto 1fr; gap: 1.4rem; align-items: center;
+  transition: box-shadow .3s ease, border-color .3s ease;
+}
+.gofundme-notice--active {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px rgba(201,151,63,.22), var(--shadow);
+}
+.gofundme-notice__content h3 { font-size: 1.35rem; margin-bottom: .35rem; }
+.gofundme-notice__content p { margin: 0; color: var(--muted); }
+.gofundme-notice__actions {
+  grid-column: 1 / -1; display: flex; gap: .9rem; flex-wrap: wrap; padding-top: .4rem;
+}
+
+/* Why Your Support Matters */
+.mission-why { background: var(--white); }
+.mission-why__grid {
+  display: grid; grid-template-columns: .95fr 1.05fr; gap: 4.5rem; align-items: center;
+}
+.mission-why__media { position: relative; padding-bottom: 42px; }
+.mission-why__photo-main img {
+  width: 90%; border-radius: var(--radius-lg); box-shadow: var(--shadow); aspect-ratio: 4/4; object-fit: cover;
+}
+.mission-why__photo-inset {
+  position: absolute; right: 0; bottom: 0; width: 54%;
+  border-radius: var(--radius-lg); overflow: hidden;
+  border: 6px solid var(--white); box-shadow: var(--shadow-lg);
+}
+.mission-why__photo-inset img {
+  width: 100%; aspect-ratio: 4/3.2; object-fit: cover;
+}
+.mission-why__content p { color: var(--muted); }
+.mission-why__content .lead { color: var(--navy); }
+.mission-why__actions {
+  display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem;
+}
+
+/* Impact Photo Cards */
+.mission-impact { background: var(--cream); }
+.impact-cards {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.7rem;
+}
+.impact-card {
+  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg);
+  overflow: hidden; box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column; transition: transform .3s ease, box-shadow .3s ease;
+}
+.impact-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+.impact-card__img img { width: 100%; aspect-ratio: 16/10.5; object-fit: cover; }
+.impact-card__body { padding: 1.7rem; display: flex; flex-direction: column; flex: 1; }
+.impact-card__tag {
+  display: inline-flex; align-items: center; gap: .4rem; align-self: flex-start;
+  font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--burgundy); background: var(--burgundy-50);
+  padding: .3rem .75rem; border-radius: 999px; margin-bottom: .8rem;
+}
+.impact-card__body h3 { font-size: 1.28rem; margin-bottom: .5rem; }
+.impact-card__body p { margin: 0; color: var(--muted); font-size: .98rem; line-height: 1.6; }
+
+/* Closing Tribute */
+.closing-tribute {
+  position: relative; color: var(--white); overflow: hidden; padding: 96px 0; text-align: center;
+}
+.closing-tribute__bg {
+  position: absolute; inset: 0; background-size: cover; background-position: center; opacity: .35;
+}
+.closing-tribute__overlay {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(238,154,78,.28), transparent 62%),
+    linear-gradient(180deg, rgba(14,29,56,.90) 0%, rgba(20,40,75,.94) 55%, rgba(89,19,36,.92) 100%);
+}
+.closing-tribute__inner {
+  position: relative; z-index: 1; max-width: 820px; margin-inline: auto;
+}
+.closing-tribute__emblem {
+  width: 112px; height: 112px; margin: 0 auto 1.4rem;
+  border-radius: 50%; background: var(--white); padding: 8px;
+  border: 4px solid rgba(201,151,63,.85); box-shadow: var(--shadow-lg);
+  display: grid; place-items: center;
+}
+.closing-tribute__emblem img { width: 100%; height: 100%; object-fit: contain; }
+.closing-tribute__statement {
+  color: #F4C978; font-size: clamp(2.2rem, 4.8vw, 3.5rem); font-style: italic;
+  margin-bottom: 1rem; line-height: 1.18;
+}
+.closing-tribute__sub {
+  color: #E7EBF2; font-size: 1.16rem; max-width: 660px; margin: 0 auto 2rem; line-height: 1.65;
+}
+.closing-tribute__actions {
+  display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+}
+
 /* ---------- Responsive ---------- */
-@media (max-width: 1280px) {
+@media (max-width: 1420px) {
   .header__inner { gap: .75rem; }
   .brand__mark { width: 64px; height: 64px; }
-  .brand__name { font-size: 1.18rem; }
+  .brand__name { font-size: 1.16rem; }
   .brand__sub { font-size: .6rem; letter-spacing: .16em; }
-  .nav__link { padding: .45rem .45rem; font-size: .88rem; }
-  .nav__cta { padding: .65rem 1.05rem; font-size: .88rem; }
+  .nav__link { padding: .45rem .42rem; font-size: .87rem; }
+  .nav__cta { padding: .65rem 1rem; font-size: .87rem; }
 }
-@media (max-width: 1100px) {
-  .cards, .cards--3, .schedule-grid, .pricing-grid { grid-template-columns: repeat(2, 1fr); }
-  .footer__grid { grid-template-columns: 1fr 1fr; }
-}
-@media (max-width: 1024px) {
+@media (max-width: 1180px) {
   :root { --header-h: 86px; }
   .topbar__list:last-child { display: none; }
   .brand__mark { width: 64px; height: 64px; }
@@ -602,18 +859,28 @@ p { margin: 0 0 1em; }
     flex-direction: column; align-items: stretch; gap: 1rem; padding: 1.2rem 4% 1.8rem;
     box-shadow: var(--shadow); border-top: 1px solid var(--line);
     transform: translateY(-12px); opacity: 0; visibility: hidden; transition: all .25s ease;
+    max-height: calc(100vh - var(--header-h)); overflow-y: auto;
   }
   .nav.open { transform: none; opacity: 1; visibility: visible; }
   .nav__list { flex-direction: column; align-items: stretch; }
   .nav__link { padding: .85rem .4rem; border-bottom: 1px solid var(--line); font-size: 1.05rem; }
   .nav__link::after { display: none; }
   .nav__cta { justify-content: center; padding: .85rem 1.4rem; font-size: 1rem; }
-
+}
+@media (max-width: 1100px) {
+  .cards, .cards--3, .schedule-grid, .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer__grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 1024px) {
   .strip__grid { grid-template-columns: 1fr 1fr; }
   .strip__item:nth-child(2) { border-right: 0; }
   .strip__item:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
 
-  .no-cost__card, .sponsorship-preview__grid, .about__grid, .veterans__grid, .request__grid, .contact__grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .no-cost__card, .sponsorship-preview__grid, .about__grid, .veterans__grid, .request__grid, .contact__grid,
+  .mission-hero__grid, .funding__layout, .mission-why__grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .goal-card { position: static; }
+  .mission-hero__badge { left: 16px; bottom: 16px; }
+  .impact-cards { grid-template-columns: repeat(2, 1fr); }
   .about__card { right: 16px; }
   .veterans__media { order: -1; }
   .mv__grid { grid-template-columns: 1fr; }
@@ -632,12 +899,18 @@ p { margin: 0 0 1em; }
   .brand__sub { font-size: .58rem; letter-spacing: .14em; }
   .hero__content { padding: 70px 0 100px; }
   .hero__overlay { background: linear-gradient(180deg, rgba(14,29,56,.75), rgba(14,29,56,.88)); }
-  .hero__actions .btn, .page-hero__actions .btn { width: 100%; }
-  .strip__grid, .cards, .cards--3, .schedule-grid, .pricing-grid, .form__row, .footer__grid { grid-template-columns: 1fr; }
+  .hero__actions .btn, .page-hero__actions .btn, .mission-hero__actions .btn, .mission-why__actions .btn, .closing-tribute__actions .btn { width: 100%; }
+  .mission-hero { padding: 56px 0 96px; }
+  .mission-hero__badge { position: static; margin-top: 1rem; max-width: none; }
+  .mission-why__media { padding-bottom: 0; }
+  .mission-why__photo-main img { width: 100%; }
+  .mission-why__photo-inset { position: static; width: 100%; margin-top: 1rem; border-width: 0; }
+  .goal-allocation__legend { grid-template-columns: 1fr; }
+  .strip__grid, .cards, .cards--3, .schedule-grid, .pricing-grid, .impact-cards, .form__row, .footer__grid { grid-template-columns: 1fr; }
   .strip__item { border-right: 0 !important; border-bottom: 1px solid var(--line); }
   .strip__item:last-child { border-bottom: 0; }
-  .form, .no-cost__card, .voluntary-notice { padding: 1.6rem; }
-  .voluntary-notice { grid-template-columns: 1fr; }
+  .form, .no-cost__card, .voluntary-notice, .goal-card, .gofundme-notice { padding: 1.6rem; }
+  .voluntary-notice, .gofundme-notice { grid-template-columns: 1fr; }
   .mv__card { padding: 2rem; }
   .about__media::before, .veterans__media::after { display: none; }
 }
