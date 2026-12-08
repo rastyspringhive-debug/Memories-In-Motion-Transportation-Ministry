@@ -116,14 +116,14 @@
   function validateForm(formEl, noteEl) {
     var ok = true;
     formEl.querySelectorAll("[required]").forEach(function (f) {
-      var bad = !f.value.trim();
+      var bad = !f.value.trim() || (f.type === "email" && !f.checkValidity());
       var fieldWrap = f.closest(".field");
       if (fieldWrap) fieldWrap.classList.toggle("invalid", bad);
       if (bad) ok = false;
     });
     if (!ok && noteEl) {
       noteEl.style.color = "#B22234";
-      noteEl.textContent = "Please complete the required fields marked with *.";
+      noteEl.textContent = "Please complete all required fields marked with * (including a valid email address).";
     }
     return ok;
   }
