@@ -635,8 +635,9 @@ p { margin: 0 0 1em; }
   font-size: 1.18rem; color: #F4F6FA; font-weight: 500; line-height: 1.65; margin-bottom: 1rem;
 }
 .mission-hero__text {
-  font-size: 1.06rem; color: #DCE2EC; line-height: 1.7; margin-bottom: 1.9rem;
+  font-size: 1.04rem; color: #DCE2EC; line-height: 1.68; margin-bottom: .95rem;
 }
+.mission-hero__text:last-of-type { margin-bottom: 1.85rem; }
 .mission-hero__actions {
   display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem;
 }
