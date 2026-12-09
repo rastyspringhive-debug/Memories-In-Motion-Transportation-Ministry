@@ -316,7 +316,7 @@ p { margin: 0 0 1em; }
 .veterans__media { position: relative; }
 .veterans__media img { border-radius: var(--radius-lg); box-shadow: var(--shadow); aspect-ratio: 4/4.2; object-fit: cover; width: 100%; }
 .veterans__media--dual { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
-.veterans__media--dual img { aspect-ratio: 4/2.75; object-position: center 22%; }
+.veterans__media--dual img { aspect-ratio: 4/3; object-position: center 12%; }
 .veterans__media::after {
   content: ""; position: absolute; right: -18px; bottom: -18px; width: 55%; height: 55%;
   border-radius: var(--radius-lg); z-index: -1;
